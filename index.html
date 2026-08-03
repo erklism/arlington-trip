@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arlington Trip — Airbnb Options (Nov 13–16, 2026)</title>
+<title>DudeZ Do DallaZ 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
@@ -13,10 +13,25 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);
        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  header{padding:20px 18px 14px;max-width:1200px;margin:0 auto}
-  h1{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+  header{padding:24px 18px 14px;max-width:1200px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:30px;letter-spacing:-.03em;
+     background:linear-gradient(90deg,#4f9cf9,#3ecf8e);-webkit-background-clip:text;
+     background-clip:text;color:transparent;display:inline-block}
   .sub{color:var(--dim);font-size:14px;margin:0}
   .wrap{max-width:1200px;margin:0 auto;padding:0 18px 60px}
+
+  .vote{background:linear-gradient(135deg,rgba(79,156,249,.14),rgba(62,207,142,.10));
+        border:1px solid #33507a;border-radius:16px;padding:20px;margin:0 0 22px;
+        display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .vote h2{margin:0 0 6px;font-size:19px}
+  .vote p{margin:0;color:var(--dim);font-size:14px;max-width:640px;line-height:1.5}
+  .vote a.cta{background:var(--good);color:#06231a;text-decoration:none;font-weight:700;
+              font-size:15px;padding:13px 26px;border-radius:11px;white-space:nowrap}
+  .vote a.cta:hover{filter:brightness(1.08)}
+  .vote .links{margin-top:10px;font-size:13px}
+  .vote .links a{color:var(--accent);text-decoration:none}
+  .vote .links a:hover{text-decoration:underline}
+
   #map{height:56vh;min-height:340px;border-radius:14px;border:1px solid var(--line);margin-bottom:8px}
   .maphint{color:var(--dim);font-size:12px;margin:0 0 18px}
   .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
@@ -43,7 +58,7 @@
   .stat{text-align:center}
   .stat b{display:block;font-size:16px}
   .stat span{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-  .dist{display:flex;align-items:baseline;gap:8px;font-size:14px}
+  .dist{display:flex;align-items:baseline;gap:8px;font-size:14px;flex-wrap:wrap}
   .dist b{font-size:17px}
   .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;
          background:rgba(62,207,142,.15);color:var(--good);font-weight:600}
@@ -56,18 +71,32 @@
   .leaflet-popup-content{margin:10px 12px;font-size:13px}
   .leaflet-popup-content b{font-size:14px}
   .leaflet-popup-content a{color:#1a6fd4}
-  @media(max-width:600px){#map{height:44vh}h1{font-size:19px}}
+  @media(max-width:600px){
+    #map{height:44vh}h1{font-size:24px}
+    .vote{flex-direction:column;align-items:stretch}
+    .vote a.cta{text-align:center;display:block}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Arlington Trip — 8 Airbnb Options</h1>
-  <p class="sub">Nov 13–16, 2026 · 3 nights · priced for 9 guests · distances to AT&amp;T Stadium</p>
+  <h1>DudeZ Do DallaZ 2026</h1>
+  <p class="sub">Nov 13&ndash;16, 2026 &middot; 3 nights &middot; 9 options &middot; priced for 9 guests &middot; distances to AT&amp;T Stadium</p>
 </header>
 
 <div class="wrap">
+
+  <div class="vote">
+    <div>
+      <h2>Cast your vote</h2>
+      <p>Check <b>every</b> house you'd be happy staying in &mdash; not just your favorite. The place the most guys can live with wins, which beats a favorite only two people liked. Takes about a minute, no login needed.</p>
+      <div class="links"><a href="https://docs.google.com/spreadsheets/d/1NtRwmCF_NK5jtf4wP0jno3alEWnohCkAYUEEFkbAVMk/edit" target="_blank" rel="noopener">See live results &rarr;</a></div>
+    </div>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeb-o5HerUucC3-mfw1XxBvJsiC_awNAHIdNfx7CF4vVcIU2w/viewform" target="_blank" rel="noopener">Vote now</a>
+  </div>
+
   <div id="map"></div>
-  <p class="maphint">Tap a pin to see the place, or tap a card to find it on the map. ★ = AT&amp;T Stadium.</p>
+  <p class="maphint">Tap a pin to see the place, or tap a card to find it on the map. &#9733; = AT&amp;T Stadium.</p>
 
   <div class="controls">
     <span>Sort by</span>
@@ -81,54 +110,59 @@
 </div>
 
 <footer>
-  <p><b>Notes:</b> Prices are the 3-night total shown by Airbnb for 9 guests, before Airbnb's final checkout taxes — treat them as comparable, not exact. Drive times are free-flow estimates and will be worse on game day. Airbnb hides exact addresses until you book, so pins are approximate to within a few hundred feet.</p>
-  <p>Prices checked Aug 2, 2026 and will move — click through to confirm before anyone books.</p>
+  <p><b>Notes:</b> Prices are the 3-night total shown by Airbnb for 9 guests, before final checkout taxes &mdash; treat them as comparable, not exact. Drive times are free-flow estimates and will be worse on game day. Airbnb hides exact addresses until you book, so pins are approximate to within a few hundred feet.</p>
+  <p>Prices checked Aug 2, 2026 and will move &mdash; click through to confirm before anyone books.</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const STADIUM=[32.7473,-97.0945];
 const D=[
- {n:1,name:"Casa Legacy — 8-Min Walk to AT&T",city:"Arlington · Entertainment District",
-  price:4199,was:4586,br:4,beds:5,baths:2,guests:10,rating:5.0,revs:49,
-  lat:32.7478,lng:-97.1030,mi:0.6,min:3,walk:"8-min walk",
-  note:"Backyard basketball, cornhole, fire pit, outdoor TV. No dishwasher.",
-  url:"https://www.airbnb.com/rooms/1487847385298987769?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
- {n:2,name:"Walk to AT&T & Globe Life — Pickleball + Game Room",city:"Arlington · Entertainment District",
+ {n:1,name:"Walk to AT&T & Globe Life — Pickleball + Game Room",city:"Arlington · Entertainment District",
   price:4776,was:5389,br:3,beds:6,baths:2.5,guests:10,rating:4.92,revs:221,
   lat:32.7470,lng:-97.1004,mi:0.4,min:2,walk:"10-min walk",
   note:"Pickleball court, pool table, shuffleboard, arcade. Parks 6 cars.",
   url:"https://www.airbnb.com/rooms/569019364277849106?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
+ {n:2,name:"Casa Legacy — 8-Min Walk to AT&T",city:"Arlington · Entertainment District",
+  price:4199,was:4586,br:4,beds:5,baths:2,guests:10,rating:5.0,revs:49,
+  lat:32.7478,lng:-97.1030,mi:0.6,min:3,walk:"8-min walk",
+  note:"Backyard basketball, cornhole, fire pit, outdoor TV. No dishwasher.",
+  url:"https://www.airbnb.com/rooms/1487847385298987769?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
  {n:3,name:"Stadium Retreat — Hot Tub, Game Yard, Mini Golf",city:"Arlington",
   price:3679,was:null,br:3,beds:6,baths:2,guests:10,rating:4.67,revs:437,
   lat:32.7390,lng:-97.0794,mi:1.8,min:5,walk:null,
   note:"Hot tub and mini golf. Lowest rating of the Arlington three.",
   url:"https://www.airbnb.com/rooms/1705159208515454814?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
- {n:4,name:"Six Flags / Downtown Dallas / Lake / Airports",city:"Grand Prairie (south)",
+ {n:4,name:"Sweet Escape Homes — Great for Large Groups",city:"Grand Prairie",
+  price:2158,was:2456,br:4,beds:10,baths:3.5,guests:12,rating:4.93,revs:81,
+  lat:32.66745,lng:-97.01502,mi:10.0,min:17,walk:null,
+  note:"Cheapest on the board: 10 beds, 3.5 baths, sleeps 12.",
+  url:"https://www.airbnb.com/rooms/48403912?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
+ {n:5,name:"Luxe 4BR Pool Home — 2 King Beds",city:"Grand Prairie",
+  price:2694,was:null,br:4,beds:7,baths:2,guests:10,rating:4.93,revs:101,
+  lat:32.6781,lng:-96.9875,mi:11.7,min:19,walk:null,
+  note:"Private pool. Only 2 baths for 10 guests.",
+  url:"https://www.airbnb.com/rooms/1035886218882514139?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
+ {n:6,name:"Six Flags / Downtown Dallas / Lake / Airports",city:"Grand Prairie (south)",
   price:3086,was:3874,br:5,beds:5,baths:4,guests:10,rating:null,revs:null,
   lat:32.58346,lng:-97.04536,mi:15.8,min:27,walk:null,
-  note:"4 bathrooms, but well south of everything.",
+  note:"4 bathrooms, but well south of everything and no reviews yet.",
   url:"https://www.airbnb.com/rooms/907844038219075244?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
- {n:5,name:"Family Pickleball Court — 6 Flags & AT&T",city:"Grand Prairie",
-  price:2849,was:null,br:4,beds:8,baths:2.5,guests:12,rating:4.9,revs:144,
-  lat:32.75433,lng:-97.0225,mi:5.9,min:12,walk:null,
-  note:"Cheapest of the close-in options. Pickleball court, sleeps 12.",
-  url:"https://www.airbnb.com/rooms/49218334?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
- {n:6,name:"Family 5BR — Fire Pit, Basketball, Kids Play",city:"Dallas (east)",
+ {n:7,name:"Family 5BR — Fire Pit, Basketball, Kids Play",city:"Dallas (east)",
   price:2929,was:null,br:5,beds:11,baths:3.5,guests:16,rating:4.93,revs:null,
   lat:32.76867,lng:-96.77199,mi:20.9,min:29,walk:null,
   note:"11 beds and 3.5 baths for under $3k — but a real drive.",
   url:"https://www.airbnb.com/rooms/1372140785737156501?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
- {n:7,name:"The Star — Spa & Pool, Game + Movie Rooms",city:"Frisco",
-  price:2418,was:null,br:5,beds:11,baths:2.5,guests:16,rating:4.73,revs:null,
-  lat:33.11023,lng:-96.79181,mi:38.5,min:47,walk:null,
-  note:"Cheapest overall and loaded, but ~47 min each way.",
-  url:"https://www.airbnb.com/rooms/1683055391501490318?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
  {n:8,name:"Emmy-Featured Loft — Deep Ellum",city:"Dallas · Deep Ellum",
   price:4874,was:5434,br:6,beds:8,baths:4,guests:16,rating:4.95,revs:137,
   lat:32.79832,lng:-96.76489,mi:22.2,min:30,walk:null,
   note:"Nightlife on the doorstep. Priciest option, 30 min from the stadium.",
-  url:"https://www.airbnb.com/rooms/803744804009143790?check_in=2026-11-13&check_out=2026-11-16&adults=9"}
+  url:"https://www.airbnb.com/rooms/803744804009143790?check_in=2026-11-13&check_out=2026-11-16&adults=9"},
+ {n:9,name:"The Star — Spa & Pool, Game + Movie Rooms",city:"Frisco",
+  price:2418,was:null,br:5,beds:11,baths:2.5,guests:16,rating:4.73,revs:null,
+  lat:33.11023,lng:-96.79181,mi:38.5,min:47,walk:null,
+  note:"Loaded and cheap, but ~47 min each way. Cowboys HQ, not the stadium.",
+  url:"https://www.airbnb.com/rooms/1683055391501490318?check_in=2026-11-13&check_out=2026-11-16&adults=9"}
 ];
 
 const map=L.map('map',{scrollWheelZoom:false});
@@ -138,7 +172,7 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
 const starIcon=L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,17],
   html:'<div style="width:34px;height:34px;border-radius:50%;background:#f5a623;color:#1a1200;'+
        'display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;'+
-       'border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)">★</div>'});
+       'border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)">&#9733;</div>'});
 L.marker(STADIUM,{icon:starIcon,zIndexOffset:1000}).addTo(map)
  .bindPopup('<b>AT&amp;T Stadium</b><br>Arlington, TX');
 
@@ -152,7 +186,7 @@ D.forEach(d=>{
     '<b>'+d.name+'</b><br>'+d.city+
     '<br><b>$'+d.price.toLocaleString()+'</b> total · '+d.br+' bd · '+d.beds+' beds'+
     '<br>'+d.mi+' mi · '+d.min+' min drive'+
-    '<br><a href="'+d.url+'" target="_blank" rel="noopener">Open on Airbnb →</a>');
+    '<br><a href="'+d.url+'" target="_blank" rel="noopener">Open on Airbnb &rarr;</a>');
   m.on('click',()=>{
     document.querySelectorAll('.card').forEach(c=>c.classList.remove('hl'));
     const c=document.getElementById('c'+d.n);
@@ -178,7 +212,7 @@ function card(d){
     '<div class="dist"><b>'+d.mi+' mi</b><span style="color:var(--dim)">'+d.min+' min drive</span>'+
       (d.walk?'<span class="badge">'+d.walk+'</span>':(near?'':'<span class="badge far">drive only</span>'))+
     '</div>'+
-    '<div class="rate">'+(d.rating?('★ '+d.rating.toFixed(2)+(d.revs?' · '+d.revs+' reviews':'')):'No rating yet')+
+    '<div class="rate">'+(d.rating?('&#9733; '+d.rating.toFixed(2)+(d.revs?' · '+d.revs+' reviews':'')):'No rating yet')+
       ' · sleeps '+d.guests+'</div>'+
     '<div class="rate" style="color:var(--txt)">'+d.note+'</div>'+
     '<a class="btn" href="'+d.url+'" target="_blank" rel="noopener">View on Airbnb</a>'+
